@@ -1,16 +1,98 @@
-## Hi there 👋
+<div align="center">
 
-<!--
-**atousavahid/atousavahid** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,100:6366f1&height=180&section=header&text=Atousa%20Vahid&fontColor=ffffff&fontSize=44&fontAlignY=38&desc=Secure%20by%20design.%20Beautiful%20by%20choice.&descAlignY=58&descSize=18" alt="Atousa Vahid banner" />
 
-Here are some ideas to get you started:
+**Computer Engineering Student · Frontend Developer · UI/UX & Security Enthusiast**
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+[![Profile views](https://komarev.com/ghpvc/?username=atousavahid&label=Profile%20views&color=6366f1&style=flat-square)](https://github.com/atousavahid)
+[![Followers](https://img.shields.io/github/followers/atousavahid?style=flat-square&color=6366f1)](https://github.com/atousavahid?tab=followers)
+
+</div>
+
+---
+
+## 👋 About Me
+
+I'm a Computer Engineering student and frontend developer, focused on building web applications that are **secure, fast, and genuinely pleasant to use**.
+
+I care about the full picture: clean code on the back end, thoughtful design on the front end, and security decisions made from the start rather than patched in later.
+
+- 🎓 B.Sc. in Computer Engineering, Islamic Azad University, Najafabad (expected graduation: 1406 / 2027–28)
+- 💼 Frontend developer at [bruh.ir](https://bruh.ir) and [2096.ir](https://2096.ir)
+- 🔭 Currently working on: **open-source projects**
+- 🌱 Currently learning: **React**
+- 🌍 Languages: **English (B2) · German (A2)**
+- 🤝 Open to: **open-source contributions**
+- 💬 Ask me about: **web development, UI/UX, SQL, application security**
+
+---
+
+## 💼 Experience
+
+| Role | Where | What I do |
+|------|-------|-----------|
+| **Frontend Developer** | [bruh.ir](https://bruh.ir) | Frontend development for the website |
+| **Frontend Developer** | [2096.ir](https://2096.ir) | Frontend development for the website |
+
+---
+
+## 🛠️ Tech Stack
+
+<div align="center">
+
+<img src="https://skillicons.dev/icons?i=html,css,js,react,php,py,mysql,git,github,figma&theme=dark" alt="Tech stack icons" />
+
+</div>
+
+| Area | Technologies |
+|------|--------------|
+| **Frontend** | HTML5, CSS3, JavaScript, React (learning) |
+| **Backend** | PHP, Python, web frameworks |
+| **Database** | SQL, MySQL |
+| **Design** | UI/UX design, wireframing, prototyping (Figma) |
+| **Security** | Secure coding practices, input validation, authentication and authorization basics |
+| **Tools** | Git, GitHub |
+
+---
+
+## 🚀 Featured Projects
+
+| Project | Description | Stack |
+|---------|-------------|-------|
+| [**Screen Recorder**](https://github.com/atousavahid/AV-ScreenRecorder) | A simple screen recorder with handy options. | HTML · CSS · JavaScript |
+| [**Study Tracker**](https://github.com/atousavahid/AV-StudyTracker) | Log pages read across several books, see progress bars, and get the daily pages needed to hit your target dates. | HTML · CSS · JavaScript |
+
+More on my [repositories page](https://github.com/atousavahid?tab=repositories).
+
+---
+
+## 📊 GitHub Stats
+
+<div align="center">
+
+<img height="165" src="https://github-readme-stats.vercel.app/api?username=atousavahid&show_icons=true&theme=tokyonight&hide_border=true" alt="GitHub stats" />
+<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=atousavahid&layout=compact&theme=tokyonight&hide_border=true" alt="Top languages" />
+
+</div>
+
+---
+
+## 🧭 How I Work
+
+- **Security first:** validate input, escape output, use parameterized queries, and apply least privilege.
+- **Design with purpose:** accessible, responsive interfaces where every element has a reason to exist.
+- **Readable code:** simple, maintainable solutions over clever ones.
+- **Open source mindset:** share work, document it well, and learn from others.
+
+---
+
+## 📫 Let's Connect
+
+<div align="center">
+
+[![Email](https://img.shields.io/badge/Email-atoosavahidd@gmail.com-6366f1?style=for-the-badge&logo=gmail&logoColor=white)](mailto:atoosavahidd@gmail.com)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/atoosavahid/)
+
+</div>
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:6366f1,100:0f172a&height=100&section=footer" alt="" />
