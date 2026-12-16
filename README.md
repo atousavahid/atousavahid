@@ -92,6 +92,8 @@ More on my [repositories page](https://github.com/atousavahid?tab=repositories).
 
 [![Email](https://img.shields.io/badge/Email-atoosavahidd@gmail.com-6366f1?style=for-the-badge&logo=gmail&logoColor=white)](mailto:atoosavahidd@gmail.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/atoosavahid/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-Visit-0f172a?style=for-the-badge&logo=vercel&logoColor=white)](https://atousavahid.github.io/atousavahid/)
+
 
 </div>
 
