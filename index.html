@@ -1,557 +1,157 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
-    <title>Atousa Vahid – Web Developer, UI/UX & Security</title>
-    <meta
-      name="claude:search"
-      content="Dark, single-page personal portfolio for Atousa Vahid, a computer engineering graduate and web developer. Sections cover about, work experience, skills, languages, projects and contact. Frosted glassmorphism panels float over a soft aurora background. Similar to a developer portfolio or personal resume site."
-    />
-    <meta
-      name="description"
-      content="Atousa Vahid is a computer engineer building secure, well-designed web apps with Python, PHP, JavaScript and SQL."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      :root {
-        color-scheme: dark;
-        --bg: #0a0d1c;
-        --ink: #eef0ff;
-        --muted: #a3a9c8;
-        --violet: #7c5cff;
-        --rose: #ff7ab6;
-        --cyan: #4fd1ff;
-        --glass: rgba(255, 255, 255, 0.07);
-        --glass-strong: rgba(255, 255, 255, 0.11);
-        --edge: rgba(255, 255, 255, 0.16);
-        --head: "Baloo Bhaijaan 2", system-ui, sans-serif;
-        --body:
-          "Baloo Bhaijaan 2", system-ui, -apple-system, "Segoe UI", sans-serif;
-        box-sizing: border-box;
-        padding-top: env(safe-area-inset-top, 0px);
-        padding-bottom: env(safe-area-inset-bottom, 0px);
-      }
-      *,
-      *::before,
-      *::after {
-        box-sizing: inherit;
-      }
-      html {
-        height: 100%;
-        scroll-behavior: smooth;
-        scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 84px);
-      }
-      body {
-        margin: 0;
-        min-height: 100%;
-        background: var(--bg);
-        color: var(--ink);
-        font: 400 1.1rem/1.55 var(--body);
-        overflow-x: hidden;
-      }
-      body::before {
-        content: "";
-        position: fixed;
-        inset: 0 0 auto;
-        height: env(safe-area-inset-top, 0px);
-        background: var(--bg);
-        z-index: 30;
-      }
-      /* aurora background */
-      .aurora {
-        position: fixed;
-        inset: 0;
-        z-index: -1;
-        overflow: hidden;
-      }
-      .aurora i {
-        position: absolute;
-        border-radius: 50%;
-        filter: blur(90px);
-        opacity: 0.55;
-      }
-      .aurora i:nth-child(1) {
-        width: 46vmax;
-        height: 46vmax;
-        background: var(--violet);
-        top: -14vmax;
-        left: -10vmax;
-      }
-      .aurora i:nth-child(2) {
-        width: 38vmax;
-        height: 38vmax;
-        background: var(--rose);
-        top: 30vh;
-        right: -14vmax;
-        opacity: 0.38;
-      }
-      .aurora i:nth-child(3) {
-        width: 42vmax;
-        height: 42vmax;
-        background: var(--cyan);
-        bottom: -20vmax;
-        left: 18vw;
-        opacity: 0.3;
-      }
-      a {
-        color: inherit;
-      }
-      :focus-visible {
-        outline: 2px solid var(--cyan);
-        outline-offset: 3px;
-        border-radius: 6px;
-      }
-      .wrap {
-        width: min(1080px, 100% - 2.5rem);
-        margin-inline: auto;
-      }
-      section {
-        padding: 5.5rem 0 1rem;
-      }
-      h1,
-      h2,
-      h3 {
-        font-family: var(--head);
-        line-height: 1.15;
-        margin: 0;
-        letter-spacing: -0.01em;
-      }
-      h2 {
-        font-size: clamp(1.9rem, 4vw, 2.6rem);
-        font-weight: 700;
-        margin-bottom: 1.6rem;
-      }
-      p {
-        margin: 0 0 1rem;
-        max-width: 62ch;
-      }
-      .glass {
-        background: var(--glass);
-        border: 1px solid var(--edge);
-        border-radius: 22px;
-        -webkit-backdrop-filter: blur(22px) saturate(150%);
-        backdrop-filter: blur(22px) saturate(150%);
-        box-shadow:
-          inset 0 1px 0 rgba(255, 255, 255, 0.18),
-          0 20px 50px -20px rgba(0, 0, 0, 0.6);
-      }
-      /* nav */
-      header {
-        position: fixed;
-        top: calc(env(safe-area-inset-top, 0px) + 12px);
-        left: 0;
-        right: 0;
-        z-index: 40;
-      }
-      nav {
-        width: min(1080px, 100% - 1.5rem);
-        margin-inline: auto;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-        padding: 0.55rem 0.7rem 0.55rem 1.2rem;
-        border-radius: 999px;
-      }
-      nav b {
-        font: 700 1.05rem var(--head);
-      }
-      nav ul {
-        display: flex;
-        gap: 0.2rem;
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        overflow-x: auto;
-      }
-      nav li a {
-        display: block;
-        padding: 0.45rem 0.85rem;
-        border-radius: 999px;
-        text-decoration: none;
-        color: var(--muted);
-        font-size: 0.93rem;
-        font-weight: 500;
-        white-space: nowrap;
-        transition:
-          background 0.2s,
-          color 0.2s;
-      }
-      nav li a:hover {
-        background: var(--glass-strong);
-        color: var(--ink);
-      }
-      /* hero */
-      .hero {
-        min-height: 100svh;
-        display: grid;
-        align-items: center;
-        padding: 7rem 0 3rem;
-      }
-      .hero .wrap {
-        display: grid;
-        grid-template-columns: 1.15fr 0.85fr;
-        gap: 3rem;
-        align-items: center;
-      }
-      h1 {
-        font-size: clamp(2.8rem, 8vw, 5.6rem);
-        font-weight: 800;
-      }
-      h1 span {
-        display: block;
-        background: linear-gradient(
-          100deg,
-          var(--cyan),
-          var(--violet) 50%,
-          var(--rose)
-        );
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-      }
-      .lead {
-        font-size: 1.2rem;
-        color: var(--muted);
-        margin: 1.4rem 0 2rem;
-      }
-      .btns {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.8rem;
-      }
-      .btn {
-        display: inline-block;
-        padding: 0.8rem 1.4rem;
-        border-radius: 999px;
-        text-decoration: none;
-        font-weight: 600;
-        border: 1px solid var(--edge);
-        background: var(--glass);
-        -webkit-backdrop-filter: blur(14px);
-        backdrop-filter: blur(14px);
-        transition:
-          transform 0.2s,
-          background 0.2s;
-      }
-      .btn:hover {
-        transform: translateY(-2px);
-        background: var(--glass-strong);
-      }
-      .btn.primary {
-        background: linear-gradient(
-          120deg,
-          var(--violet),
-          #a05cff 60%,
-          var(--rose)
-        );
-        border-color: transparent;
-      }
-      /* hero panel */
-      .panel {
-        padding: 1.1rem 1.3rem 1.4rem;
-        font:
-          500 0.86rem/1.7 ui-monospace,
-          "SF Mono",
-          Menlo,
-          Consolas,
-          monospace;
-        color: #d9dcf5;
-        animation: rise 0.9s 0.1s both cubic-bezier(0.2, 0.7, 0.2, 1);
-      }
-      .dots {
-        display: flex;
-        gap: 0.4rem;
-        margin-bottom: 0.9rem;
-      }
-      .dots i {
-        width: 11px;
-        height: 11px;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.25);
-      }
-      .panel .c {
-        color: #7e86ad;
-      }
-      .panel .k {
-        color: var(--rose);
-      }
-      .panel .f {
-        color: var(--cyan);
-      }
-      .panel .s {
-        color: #b6a2ff;
-      }
-      .panel pre {
-        margin: 0;
-        white-space: pre-wrap;
-        overflow-x: auto;
-      }
-      @keyframes rise {
-        from {
-          opacity: 0;
-          transform: translateY(24px);
-        }
-        to {
-          opacity: 1;
-          transform: none;
-        }
-      }
-      /* about */
-      .about {
-        display: grid;
-        grid-template-columns: 1.3fr 1fr;
-        gap: 1.5rem;
-      }
-      .about > div {
-        padding: 2rem;
-      }
-      .facts {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        display: grid;
-        gap: 1rem;
-      }
-      .facts li {
-        display: grid;
-        gap: 0.1rem;
-      }
-      .facts small {
-        color: var(--muted);
-        font-size: 0.85rem;
-      }
-      /* skills */
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: 1.2rem;
-      }
-      .card {
-        padding: 1.6rem;
-      }
-      .card h3 {
-        font-size: 1.25rem;
-        margin-bottom: 0.8rem;
-      }
-      .tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.45rem;
-        list-style: none;
-        margin: 0;
-        padding: 0;
-      }
-      .tags li {
-        padding: 0.28rem 0.75rem;
-        border-radius: 999px;
-        font-size: 0.88rem;
-        background: rgba(255, 255, 255, 0.08);
-        border: 1px solid var(--edge);
-      }
-      /* experience */
-      .role {
-        display: flex;
-        gap: 1.2rem;
-        align-items: flex-start;
-        text-decoration: none;
-        transition:
-          transform 0.25s,
-          background 0.25s;
-      }
-      .role:hover {
-        transform: translateY(-4px);
-        background: var(--glass-strong);
-      }
-      .role h3 {
-        margin-bottom: 0.1rem;
-      }
-      .role p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 0.97rem;
-      }
-      .role .site {
-        color: var(--cyan);
-        font-weight: 600;
-      }
-      .mark {
-        flex: none;
-        width: 54px;
-        height: 54px;
-        border-radius: 16px;
-        display: grid;
-        place-items: center;
-        font: 800 1.3rem var(--head);
-        background: linear-gradient(135deg, var(--violet), var(--rose));
-        box-shadow: 0 10px 24px -8px rgba(124, 92, 255, 0.7);
-      }
-      /* languages */
-      .langs {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 1.2rem;
-      }
-      .lang {
-        padding: 1.6rem;
-      }
-      .lang header {
-        position: static;
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        margin-bottom: 0.9rem;
-      }
-      .lang strong {
-        font: 700 1.3rem var(--head);
-      }
-      .lang span {
-        color: var(--muted);
-        font-size: 0.95rem;
-      }
-      .bar {
-        height: 8px;
-        border-radius: 99px;
-        background: rgba(255, 255, 255, 0.1);
-        overflow: hidden;
-      }
-      .bar i {
-        display: block;
-        height: 100%;
-        border-radius: inherit;
-        background: linear-gradient(90deg, var(--cyan), var(--violet));
-      }
-      .lang p {
-        margin: 0.9rem 0 0;
-        font-size: 0.95rem;
-        color: var(--muted);
-      }
-      /* projects */
-      .proj {
-        display: flex;
-        flex-direction: column;
-        gap: 0.7rem;
-        text-decoration: none;
-        transition:
-          transform 0.25s,
-          background 0.25s;
-      }
-      .proj:hover {
-        transform: translateY(-4px);
-        background: var(--glass-strong);
-      }
-      .proj h3 {
-        font-size: 1.3rem;
-      }
-      .proj p {
-        color: var(--muted);
-        font-size: 0.97rem;
-        margin: 0;
-      }
-      .proj .tags {
-        margin-top: auto;
-        padding-top: 0.6rem;
-      }
-      /* contact */
-      .contact {
-        padding: 2.6rem;
-        text-align: center;
-      }
-      .contact h2 {
-        margin-bottom: 0.8rem;
-      }
-      .contact p {
-        margin-inline: auto;
-        color: var(--muted);
-      }
-      .contact .btns {
-        justify-content: center;
-        margin-top: 1.4rem;
-      }
-      footer {
-        padding: 3rem 0 2.5rem;
-        text-align: center;
-        color: var(--muted);
-        font-size: 0.9rem;
-      }
-      @media (max-width: 820px) {
-        .hero .wrap,
-        .about {
-          grid-template-columns: 1fr;
-        }
-        nav b {
-          display: none;
-        }
-        nav {
-          justify-content: center;
-        }
-        section {
-          padding-top: 4.5rem;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        * {
-          animation: none !important;
-          transition: none !important;
-          scroll-behavior: auto !important;
-        }
-      }
-      @supports not (
-        (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
-      ) {
-        .glass,
-        .btn {
-          background: rgba(30, 34, 64, 0.85);
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atousa Vahid – Web Developer, UI/UX & Security</title>
+<meta name="claude:search" content="Dark, single-page personal portfolio for Atousa Vahid, a computer engineering student and web developer. Sections cover about, work experience, skills, languages, five open-source projects (a music player, file sharing tools, a study tracker and a screen recorder) and contact. Frosted glassmorphism panels float over a soft aurora background. Similar to a developer portfolio or personal resume site.">
+<meta name="description" content="Atousa Vahid is a computer engineering student and frontend developer building secure, well-designed, SEO-friendly web apps with PHP, JavaScript, Python and SQL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0a0d1c; --ink:#eef0ff; --muted:#a3a9c8;
+  --violet:#7c5cff; --rose:#ff7ab6; --cyan:#4fd1ff;
+  --glass:rgba(255,255,255,.07); --glass-strong:rgba(255,255,255,.11);
+  --edge:rgba(255,255,255,.16);
+  --head:"Baloo Bhaijaan 2",system-ui,sans-serif;
+  --body:"Baloo Bhaijaan 2",system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 84px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 1.1rem/1.55 var(--body);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+/* aurora background */
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+.aurora i:nth-child(1){width:46vmax;height:46vmax;background:var(--violet);top:-14vmax;left:-10vmax}
+.aurora i:nth-child(2){width:38vmax;height:38vmax;background:var(--rose);top:30vh;right:-14vmax;opacity:.38}
+.aurora i:nth-child(3){width:42vmax;height:42vmax;background:var(--cyan);bottom:-20vmax;left:18vw;opacity:.3}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+section{padding:5.5rem 0 1rem}
+h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:700;margin-bottom:1.6rem}
+p{margin:0 0 1rem;max-width:62ch}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:22px;
+  -webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 20px 50px -20px rgba(0,0,0,.6)}
+/* nav */
+header{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:0;right:0;z-index:40}
+nav{width:min(1080px,100% - 1.5rem);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.55rem .7rem .55rem 1.2rem;border-radius:999px}
+nav b{font:700 1.05rem var(--head)}
+nav ul{display:flex;gap:.2rem;list-style:none;margin:0;padding:0;overflow-x:auto}
+nav li a{display:block;padding:.45rem .85rem;border-radius:999px;text-decoration:none;color:var(--muted);font-size:.93rem;font-weight:500;white-space:nowrap;transition:background .2s,color .2s}
+nav li a:hover{background:var(--glass-strong);color:var(--ink)}
+/* hero */
+.hero{min-height:100svh;display:grid;align-items:center;padding:7rem 0 3rem}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
+h1{font-size:clamp(2.8rem,8vw,5.6rem);font-weight:800}
+h1 span{display:block;background:linear-gradient(100deg,var(--cyan),var(--violet) 50%,var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:1.2rem;color:var(--muted);margin:1.4rem 0 2rem}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-block;padding:.8rem 1.4rem;border-radius:999px;text-decoration:none;font-weight:600;border:1px solid var(--edge);background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--glass-strong)}
+.btn.primary{background:linear-gradient(120deg,var(--violet),#a05cff 60%,var(--rose));border-color:transparent}
+/* hero panel */
+.panel{padding:1.1rem 1.3rem 1.4rem;font:500 .86rem/1.7 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:#d9dcf5;animation:rise .9s .1s both cubic-bezier(.2,.7,.2,1)}
+.dots{display:flex;gap:.4rem;margin-bottom:.9rem}
+.dots i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.25)}
+.panel .c{color:#7e86ad}.panel .k{color:var(--rose)}.panel .f{color:var(--cyan)}.panel .s{color:#b6a2ff}
+.panel pre{margin:0;white-space:pre-wrap;overflow-x:auto}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+/* about */
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:1.5rem}
+.about>div{padding:2rem}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.facts li{display:grid;gap:.1rem}
+.facts small{color:var(--muted);font-size:.85rem}
+/* skills */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+.card{padding:1.6rem}
+.card h3{font-size:1.25rem;margin-bottom:.8rem}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;margin:0;padding:0}
+.tags li{padding:.28rem .75rem;border-radius:999px;font-size:.88rem;background:rgba(255,255,255,.08);border:1px solid var(--edge)}
+/* experience */
+.role{display:flex;gap:1.2rem;align-items:flex-start;text-decoration:none;transition:transform .25s,background .25s}
+.role:hover{transform:translateY(-4px);background:var(--glass-strong)}
+.role h3{margin-bottom:.1rem}
+.role p{margin:0;color:var(--muted);font-size:.97rem}
+.role .site{color:var(--cyan);font-weight:600}
+.mark{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font:800 1.3rem var(--head);background:linear-gradient(135deg,var(--violet),var(--rose));box-shadow:0 10px 24px -8px rgba(124,92,255,.7)}
+/* languages */
+.langs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem}
+.lang{padding:1.6rem}
+.lang header{position:static;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.9rem}
+.lang strong{font:700 1.3rem var(--head)}
+.lang span{color:var(--muted);font-size:.95rem}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--cyan),var(--violet))}
+.lang p{margin:.9rem 0 0;font-size:.95rem;color:var(--muted)}
+/* projects */
+.proj{display:flex;flex-direction:column;gap:.7rem;text-decoration:none;transition:transform .25s,background .25s}
+.proj:hover{transform:translateY(-4px);background:var(--glass-strong)}
+.proj h3{font-size:1.3rem}
+.proj p{color:var(--muted);font-size:.97rem;margin:0}
+.proj .tags{margin-top:auto;padding-top:.6rem}
+.projects{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.links{display:flex;flex-wrap:wrap;gap:.6rem;padding-top:.5rem}
+.links a{padding:.35rem .95rem;border-radius:999px;font-size:.9rem;font-weight:600;text-decoration:none;border:1px solid var(--edge);background:rgba(255,255,255,.06);transition:background .2s,filter .2s}
+.links a:hover{background:var(--glass-strong)}
+.links a:first-child{background:linear-gradient(120deg,var(--violet),var(--rose));border-color:transparent}
+.links a:first-child:hover{filter:brightness(1.12)}
+/* contact */
+.contact{padding:2.6rem;text-align:center}
+.contact h2{margin-bottom:.8rem}
+.contact p{margin-inline:auto;color:var(--muted)}
+.contact .btns{justify-content:center;margin-top:1.4rem}
+footer{padding:3rem 0 2.5rem;text-align:center;color:var(--muted);font-size:.9rem}
+@media (max-width:820px){
+  .hero .wrap,.about{grid-template-columns:1fr}
+  nav b{display:none}nav{justify-content:center}
+  section{padding-top:4.5rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass,.btn{background:rgba(30,34,64,.85)}}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 
-    <header>
-      <nav class="glass" aria-label="Main">
-        <b>Atousa Vahid</b>
-        <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#languages">Languages</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-    </header>
+<header>
+  <nav class="glass" aria-label="Main">
+    <b>Atousa Vahid</b>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#languages">Languages</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
 
-    <main>
-      <section class="hero" id="top">
-        <div class="wrap">
-          <div>
-            <h1>
-              Atousa Vahid <span>Secure by design. Beautiful by choice.</span>
-            </h1>
-            <p class="lead">
-              I’m a computer engineering student and frontend developer. I build
-              web apps that look good, load fast and protect the people using
-              them.
-            </p>
-            <div class="btns">
-              <a class="btn primary" href="#projects">See my projects</a>
-              <a class="btn" href="#contact">Get in touch</a>
-            </div>
-          </div>
-          <div class="panel glass" aria-hidden="true">
-            <div class="dots"><i></i><i></i><i></i></div>
-            <pre><span class="c">// every input is untrusted</span>
+<main>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Atousa Vahid <span>Secure by design. Beautiful by choice.</span></h1>
+      <p class="lead">I’m a computer engineering student and frontend developer. I build web apps that look good, load fast and protect the people using them.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="panel glass" aria-hidden="true">
+      <div class="dots"><i></i><i></i><i></i></div>
+<pre><span class="c">// every input is untrusted</span>
 <span class="k">$stmt</span> = <span class="k">$db</span>-&gt;<span class="f">prepare</span>(
   <span class="s">"SELECT id FROM users WHERE email = ?"</span>
 );
@@ -561,258 +161,138 @@
 <span class="f">focus</span>: visible;
 <span class="f">contrast</span>: AA;
 <span class="f">layout</span>: responsive;</pre>
-          </div>
-        </div>
-      </section>
+    </div>
+  </div>
+</section>
 
-      <section id="about">
-        <div class="wrap">
-          <h2>About me</h2>
-          <div class="about">
-            <div class="glass">
-              <p>
-                I study Computer Engineering at Islamic Azad University,
-                Najafabad, and I work as a frontend developer on live websites.
-                I enjoy the whole path from a rough idea to a working product:
-                sketching the interface, writing the code, and thinking early
-                about how it could be attacked.
-              </p>
-              <p>
-                I’m learning React and building open-source projects, and I’m
-                always glad to collaborate and learn from other developers.
-              </p>
-            </div>
-            <div class="glass">
-              <ul class="facts">
-                <li>
-                  <strong>B.Sc. Computer Engineering</strong
-                  ><small
-                    >Islamic Azad University, Najafabad · expected graduation
-                    1406 (2027–28)</small
-                  >
-                </li>
-                <li><strong>Currently learning</strong><small>React</small></li>
-                <li>
-                  <strong>Focus</strong
-                  ><small>Web development, UI/UX, application security</small>
-                </li>
-                <li>
-                  <strong>Open to</strong
-                  ><small
-                    >Portfolio projects and open-source collaboration</small
-                  >
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
+<section id="about">
+  <div class="wrap">
+    <h2>About me</h2>
+    <div class="about">
+      <div class="glass">
+        <p>I study Computer Engineering at Islamic Azad University, Najafabad, and I work as a frontend developer on live websites. I also manage networks and build with SEO in mind. I enjoy the whole path from a rough idea to a working product: sketching the interface, writing the code, and thinking early about how it could be attacked.</p>
+        <p>I build and publish open-source tools, from a self-hosted music player to a file-sharing center and a local file-transfer app. I’m also learning React, and I’m always glad to collaborate and learn from other developers.</p>
+      </div>
+      <div class="glass">
+        <ul class="facts">
+          <li><strong>B.Sc. Computer Engineering</strong><small>Islamic Azad University, Najafabad · expected graduation 1406 (2027–28)</small></li>
+          <li><strong>Currently learning</strong><small>React</small></li>
+          <li><strong>Focus</strong><small>Web development, UI/UX, application security</small></li>
+          <li><strong>Open to</strong><small>Portfolio projects and open-source collaboration</small></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
-      <section id="experience">
-        <div class="wrap">
-          <h2>Experience</h2>
-          <div class="grid">
-            <a
-              class="role card glass"
-              href="https://bruh.ir"
-              target="_blank"
-              rel="noopener"
-            >
-              <span class="mark" aria-hidden="true">B</span>
-              <div>
-                <h3>Frontend Developer</h3>
-                <p class="site">bruh.ir</p>
-                <p>Frontend development for the website.</p>
-              </div>
-            </a>
-            <a
-              class="role card glass"
-              href="https://2096.ir"
-              target="_blank"
-              rel="noopener"
-            >
-              <span class="mark" aria-hidden="true">2</span>
-              <div>
-                <h3>Frontend Developer</h3>
-                <p class="site">2096.ir</p>
-                <p>Frontend development for the website.</p>
-              </div>
-            </a>
-          </div>
-        </div>
-      </section>
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="grid">
+      <a class="role card glass" href="https://bruh.ir" target="_blank" rel="noopener">
+        <span class="mark" aria-hidden="true">B</span>
+        <div><h3>Frontend Developer</h3><p class="site">bruh.ir</p><p>Frontend development for the website.</p></div>
+      </a>
+      <a class="role card glass" href="https://2096.ir" target="_blank" rel="noopener">
+        <span class="mark" aria-hidden="true">2</span>
+        <div><h3>Frontend Developer</h3><p class="site">2096.ir</p><p>Frontend development for the website.</p></div>
+      </a>
+    </div>
+  </div>
+</section>
 
-      <section id="skills">
-        <div class="wrap">
-          <h2>What I work with</h2>
-          <div class="grid">
-            <div class="card glass">
-              <h3>Frontend</h3>
-              <ul class="tags">
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>JavaScript</li>
-                <li>Responsive design</li>
-                <li>React (learning)</li>
-              </ul>
-            </div>
-            <div class="card glass">
-              <h3>Backend</h3>
-              <ul class="tags">
-                <li>PHP</li>
-                <li>Python</li>
-                <li>Web frameworks</li>
-              </ul>
-            </div>
-            <div class="card glass">
-              <h3>Data</h3>
-              <ul class="tags">
-                <li>SQL</li>
-                <li>Schema design</li>
-                <li>Safe queries</li>
-              </ul>
-            </div>
-            <div class="card glass">
-              <h3>Design</h3>
-              <ul class="tags">
-                <li>UI/UX</li>
-                <li>Wireframes</li>
-                <li>Visual design</li>
-              </ul>
-            </div>
-            <div class="card glass">
-              <h3>Security</h3>
-              <ul class="tags">
-                <li>Input validation</li>
-                <li>Authentication</li>
-                <li>Secure coding</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
+<section id="skills">
+  <div class="wrap">
+    <h2>What I work with</h2>
+    <div class="grid">
+      <div class="card glass"><h3>Frontend</h3><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Responsive design</li><li>PWA</li><li>React (learning)</li></ul></div>
+      <div class="card glass"><h3>Backend</h3><ul class="tags"><li>PHP</li><li>Python</li><li>Web frameworks</li></ul></div>
+      <div class="card glass"><h3>Data</h3><ul class="tags"><li>SQL</li><li>SQLite</li><li>Schema design</li><li>Safe queries</li></ul></div>
+      <div class="card glass"><h3>Design</h3><ul class="tags"><li>UI/UX</li><li>Wireframes</li><li>Visual design</li></ul></div>
+      <div class="card glass"><h3>Security</h3><ul class="tags"><li>Input validation</li><li>Authentication</li><li>CSRF &amp; rate limiting</li><li>Secure coding</li></ul></div>
+      <div class="card glass"><h3>Networking &amp; SEO</h3><ul class="tags"><li>Network management</li><li>SEO</li><li>Self-hosting</li></ul></div>
+    </div>
+  </div>
+</section>
 
-      <section id="languages">
-        <div class="wrap">
-          <h2>Languages</h2>
-          <div class="langs">
-            <div class="lang glass">
-              <header>
-                <strong>English</strong><span>B2, upper intermediate</span>
-              </header>
-              <div class="bar" role="img" aria-label="English level B2">
-                <i style="width: 72%"></i>
-              </div>
-              <p>
-                Comfortable reading documentation and working in
-                English-speaking teams.
-              </p>
-            </div>
-            <div class="lang glass">
-              <header>
-                <strong>German</strong><span>A2, elementary</span>
-              </header>
-              <div class="bar" role="img" aria-label="German level A2">
-                <i style="width: 34%"></i>
-              </div>
-              <p>Handling everyday topics and improving step by step.</p>
-            </div>
-          </div>
-        </div>
-      </section>
+<section id="languages">
+  <div class="wrap">
+    <h2>Languages</h2>
+    <div class="langs">
+      <div class="lang glass">
+        <header><strong>English</strong><span>B2, upper intermediate</span></header>
+        <div class="bar" role="img" aria-label="English level B2"><i style="width:72%"></i></div>
+        <p>Comfortable reading documentation and working in English-speaking teams.</p>
+      </div>
+      <div class="lang glass">
+        <header><strong>German</strong><span>A2, elementary</span></header>
+        <div class="bar" role="img" aria-label="German level A2"><i style="width:34%"></i></div>
+        <p>Handling everyday topics and improving step by step.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-      <section id="projects">
-        <div class="wrap">
-          <h2>Projects</h2>
-          <div class="grid">
-            <a
-              class="proj card glass"
-              href="https://github.com/atousavahid/AV-ScreenRecorder"
-              target="_blank"
-              rel="noopener"
-            >
-              <h3>Screen Recorder</h3>
-              <p>
-                A simple screen recorder with handy options, running right in
-                the browser.
-              </p>
-              <ul class="tags">
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>JavaScript</li>
-              </ul>
-            </a>
-            <a
-              class="proj card glass"
-              href="https://github.com/atousavahid/AV-StudyTracker"
-              target="_blank"
-              rel="noopener"
-            >
-              <h3>Study Tracker</h3>
-              <p>
-                Log the pages you read in several books, see progress bars, and
-                find out how many pages a day you need to hit your target dates.
-              </p>
-              <ul class="tags">
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>JavaScript</li>
-              </ul>
-            </a>
-            <a
-              class="proj card glass"
-              href="https://github.com/atousavahid"
-              target="_blank"
-              rel="noopener"
-            >
-              <h3>More on GitHub</h3>
-              <p>
-                Open-source work and experiments live on my GitHub profile, and
-                new projects land there first.
-              </p>
-              <ul class="tags">
-                <li>Open source</li>
-              </ul>
-            </a>
-          </div>
-        </div>
-      </section>
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="grid projects">
+      <article class="proj card glass">
+        <h3>Topolify</h3>
+        <p>A self-hosted music player with playlists, an equalizer, lyrics, offline playback and song sharing, installable as a PWA.</p>
+        <ul class="tags"><li>PHP</li><li>SQLite</li><li>JavaScript</li><li>PWA</li></ul>
+        <div class="links"><a href="https://topolify.ir" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/atousavahid/AV-Topolify" target="_blank" rel="noopener">Source</a></div>
+      </article>
+      <article class="proj card glass">
+        <h3>AV-Drop</h3>
+        <p>Send files and text between devices on the same network over WebRTC. No accounts, and your files never touch the server.</p>
+        <ul class="tags"><li>PHP</li><li>WebRTC</li><li>JavaScript</li><li>PWA</li></ul>
+        <div class="links"><a href="https://drop.2096.ir" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/atousavahid/AV-Drop" target="_blank" rel="noopener">Source</a></div>
+      </article>
+      <article class="proj card glass">
+        <h3>AV-UploadCenter</h3>
+        <p>A self-hosted file sharing center with password protection, expiring links, download limits, previews and an admin panel.</p>
+        <ul class="tags"><li>PHP</li><li>SQLite</li><li>Bootstrap</li><li>JavaScript</li></ul>
+        <div class="links"><a href="https://up.2096.ir" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/atousavahid/AV-UploadCenter" target="_blank" rel="noopener">Source</a></div>
+      </article>
+      <article class="proj card glass">
+        <h3>AV-StudyTracker</h3>
+        <p>A Persian study tracker PWA with a Pomodoro timer, Jalali calendar, weekly planner, PDF reports and on-device analytics.</p>
+        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>PWA</li></ul>
+        <div class="links"><a href="https://atousavahid.github.io/AV-StudyTracker/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/atousavahid/AV-StudyTracker" target="_blank" rel="noopener">Source</a></div>
+      </article>
+      <article class="proj card glass">
+        <h3>AV-ScreenRecorder</h3>
+        <p>A private screen recorder that runs in the browser, with audio mixing, camera overlay, watermark, pause and screenshots.</p>
+        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Bootstrap</li></ul>
+        <div class="links"><a href="https://atousavahid.github.io/AV-ScreenRecorder/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/atousavahid/AV-ScreenRecorder" target="_blank" rel="noopener">Source</a></div>
+      </article>
+      <article class="proj card glass">
+        <h3>More on GitHub</h3>
+        <p>All my open-source work lives on GitHub, and new projects land there first.</p>
+        <ul class="tags"><li>Open source</li></ul>
+        <div class="links"><a href="https://github.com/atousavahid" target="_blank" rel="noopener">View profile</a></div>
+      </article>
+    </div>
+  </div>
+</section>
 
-      <section id="contact">
-        <div class="wrap">
-          <div class="contact glass">
-            <h2>Let’s build something good</h2>
-            <p>
-              Have a project, an open-source idea or an opportunity? Send me a
-              message and I’ll reply as soon as I can.
-            </p>
-            <div class="btns">
-              <a class="btn primary" href="mailto:atoosavahidd@gmail.com"
-                >atoosavahidd@gmail.com</a
-              >
-              <a
-                class="btn"
-                href="https://github.com/atousavahid"
-                target="_blank"
-                rel="noopener"
-                >GitHub</a
-              >
-              <a
-                class="btn"
-                href="https://www.linkedin.com/in/atoosavahid/"
-                target="_blank"
-                rel="noopener"
-                >LinkedIn</a
-              >
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
+<section id="contact">
+  <div class="wrap">
+    <div class="contact glass">
+      <h2>Let’s build something good</h2>
+      <p>Have a project, an open-source idea or an opportunity? Send me a message and I’ll reply as soon as I can.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:atoosavahidd@gmail.com">atoosavahidd@gmail.com</a>
+        <a class="btn" href="https://github.com/atousavahid" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/atoosavahid/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
 
-    <footer>© <span id="y">2026</span> Atousa Vahid</footer>
-    <script>
-      document.getElementById("y").textContent = new Date().getFullYear();
-    </script>
-  </body>
+<footer>© <span id="y">2026</span> Atousa Vahid</footer>
+<script>document.getElementById("y").textContent=new Date().getFullYear();</script>
+</body>
 </html>
